@@ -86,20 +86,22 @@ public class DoorInteraction : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    
+private void OnTriggerEnter2D(Collider2D other)
+{
+    if (other.CompareTag("Player"))
     {
-        if (other.CompareTag("Player"))
-        {
-            playerNearby = true;
-        }
+        playerNearby = true;
     }
+}
 
-    private void OnTriggerExit2D(Collider2D other)
+private void OnTriggerExit2D(Collider2D other)
+{
+    if (other.CompareTag("Player"))
     {
-        if (other.CompareTag("Player"))
-        {
-            playerNearby = false;
-            lockedMessage.SetActive(false);
-        }
+        playerNearby = false;
+        lockedMessage.SetActive(false);
     }
+}
+
 }

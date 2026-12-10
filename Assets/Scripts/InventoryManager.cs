@@ -25,17 +25,22 @@ public class InventoryManager : MonoBehaviour
 
     private void Start()
     {
-        // Hide the flower icon when the game starts.
         inventoryFlowerIcon.SetActive(false);
     }
 
     public void CollectLostFlower()
     {
         HasLostFlower = true;
-
-        // Show the flower in the inventory.
         inventoryFlowerIcon.SetActive(true);
 
         Debug.Log("Lost Flower added to inventory!");
+    }
+
+    public void GiveLostFlower()
+    {
+        HasLostFlower = false;
+        inventoryFlowerIcon.SetActive(false);
+
+        Debug.Log("Lost Flower given to the mushroom!");
     }
 }

@@ -5,10 +5,20 @@ using UnityEngine.InputSystem;
 public class FlowerCollectible : MonoBehaviour
 {
     private bool playerNearby = false;
+    private bool collected = false;
+
+    private SpriteRenderer spriteRenderer;
+    private Collider2D flowerCollider;
+
+    void Awake()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        flowerCollider = GetComponent<Collider2D>();
+    }
 
     void Update()
     {
-        if (playerNearby && Keyboard.current != null)
+        if (playerNearby && !collected && Keyboard.current != null)
         {
             if (Keyboard.current.eKey.wasPressedThisFrame)
             {
@@ -21,11 +31,14 @@ public class FlowerCollectible : MonoBehaviour
     {
         if (InventoryManager.Instance != null)
         {
+            collected = true;
+
             InventoryManager.Instance.CollectLostFlower();
 
-            Debug.Log("You collected the Lost Flower!");
+            spriteRenderer.enabled = false;
+            flowerCollider.enabled = false;
 
-            Destroy(gameObject);
+            Debug.Log("You collected the Lost Flower!");
         }
         else
         {
@@ -35,10 +48,9 @@ public class FlowerCollectible : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") && !collected)
         {
             playerNearby = true;
-
             Debug.Log("Press E to collect the Lost Flower");
         }
     }

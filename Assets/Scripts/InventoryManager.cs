@@ -7,9 +7,11 @@ public class InventoryManager : MonoBehaviour
 
     [Header("Inventory")]
     public bool HasLostFlower { get; private set; }
+    public bool HasKey { get; private set; }
 
     [Header("Inventory UI")]
     [SerializeField] private GameObject inventoryFlowerIcon;
+    [SerializeField] private GameObject inventoryKeyIcon;
 
     private void Awake()
     {
@@ -26,6 +28,7 @@ public class InventoryManager : MonoBehaviour
     private void Start()
     {
         inventoryFlowerIcon.SetActive(false);
+        inventoryKeyIcon.SetActive(false);
     }
 
     public void CollectLostFlower()
@@ -42,5 +45,21 @@ public class InventoryManager : MonoBehaviour
         inventoryFlowerIcon.SetActive(false);
 
         Debug.Log("Lost Flower given to the mushroom!");
+    }
+
+    public void CollectKey()
+    {
+        HasKey = true;
+        inventoryKeyIcon.SetActive(true);
+
+        Debug.Log("Key added to inventory!");
+    }
+
+    public void UseKey()
+    {
+        HasKey = false;
+        inventoryKeyIcon.SetActive(false);
+
+        Debug.Log("Key used!");
     }
 }

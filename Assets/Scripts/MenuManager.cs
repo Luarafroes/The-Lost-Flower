@@ -4,10 +4,10 @@ using UnityEngine.SceneManagement;
 
 public class MenuManager : MonoBehaviour
 {
-    // Opens the game scene
+    // Opens the Levels screen
     public void PlayGame()
     {
-        SceneManager.LoadScene("Level1");
+        SceneManager.LoadScene("Levels");
     }
 
     // Closes the game

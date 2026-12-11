@@ -10,6 +10,12 @@ public class MenuManager : MonoBehaviour
         SceneManager.LoadScene("Levels");
     }
 
+    // Opens the Credits screen
+    public void OpenCredits()
+    {
+        SceneManager.LoadScene("Credits");
+    }
+
     // Closes the game
     public void QuitGame()
     {

@@ -2,6 +2,7 @@
 using UnityEngine;
 using TMPro;
 using System.Collections;
+using UnityEngine.InputSystem;
 
 public class SpikesController : MonoBehaviour
 {
@@ -17,18 +18,35 @@ public class SpikesController : MonoBehaviour
 
     private bool lilyNearby = false;
     private bool spikesDeactivated = false;
+    private bool showMessage = false;
 
     private void Start()
     {
+        // Hide the warning message
         spikesMessage.gameObject.SetActive(false);
+
+        // Hide the button at the beginning
         buttonObject.SetActive(false);
     }
 
     private void Update()
     {
-        // Show warning while Lily is near the spikes
+        if (lilyNearby && !spikesDeactivated)
+        {
+            // Show the warning only when Lily presses E
+            if (Keyboard.current != null &&
+                Keyboard.current.eKey.wasPressedThisFrame)
+            {
+                showMessage = true;
+
+                // Reveal the button
+                buttonObject.SetActive(true);
+            }
+        }
+
+        // Update the warning message
         spikesMessage.gameObject.SetActive(
-            lilyNearby && !spikesDeactivated
+            showMessage && !spikesDeactivated
         );
     }
 
@@ -37,11 +55,6 @@ public class SpikesController : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             lilyNearby = true;
-
-            // Reveal the button
-            buttonObject.SetActive(true);
-
-            Debug.Log("Lily discovered the spikes!");
         }
     }
 
@@ -50,45 +63,59 @@ public class SpikesController : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             lilyNearby = false;
+            showMessage = false;
+            spikesMessage.gameObject.SetActive(false);
         }
     }
 
+    // Called when Lily presses E on the button
     public void DeactivateSpikes()
     {
         if (spikesDeactivated)
             return;
 
         spikesDeactivated = true;
+        showMessage = false;
+
+        // Hide the warning permanently
         spikesMessage.gameObject.SetActive(false);
 
+        // Start lowering the spikes
         StartCoroutine(LowerSpikes());
     }
 
     private IEnumerator LowerSpikes()
     {
+        // Play the lowering animation
         spikesAnimator.speed = 1f;
         spikesAnimator.Play("Spikes_Down", 0, 0f);
 
         yield return null;
 
+        // Wait until the animation starts
         while (!spikesAnimator.GetCurrentAnimatorStateInfo(0)
             .IsName("Spikes_Down"))
         {
             yield return null;
         }
 
+        // Wait until the animation finishes
         while (spikesAnimator.GetCurrentAnimatorStateInfo(0)
             .normalizedTime < 1f)
         {
             yield return null;
         }
 
+        // Disable physical colliders
         foreach (Collider2D col in blockingColliders)
         {
             if (col != null)
+            {
                 col.enabled = false;
+            }
         }
 
+        // Stop on the lowered position
         spikesAnimator.speed = 0f;
 
         Debug.Log("Spikes lowered! Colliders disabled.");

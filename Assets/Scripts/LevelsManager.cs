@@ -19,6 +19,6 @@ public class LevelsManager : MonoBehaviour
     // Returns to the Main Menu
     public void BackToMenu()
     {
-        SceneManager.LoadScene("MainMenu");
+        SceneManager.LoadScene("Menu");
     }
 }

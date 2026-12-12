@@ -22,6 +22,9 @@ public class SpikesController : MonoBehaviour
 
     private void Start()
     {
+        // Reset bush interactions at the beginning
+        BushInteraction.spikesDiscovered = false;
+
         // Hide the warning message
         spikesMessage.gameObject.SetActive(false);
 
@@ -33,11 +36,13 @@ public class SpikesController : MonoBehaviour
     {
         if (lilyNearby && !spikesDeactivated)
         {
-            // Show the warning only when Lily presses E
             if (Keyboard.current != null &&
                 Keyboard.current.eKey.wasPressedThisFrame)
             {
                 showMessage = true;
+
+                // Unlock all bushes
+                BushInteraction.spikesDiscovered = true;
 
                 // Reveal the button
                 buttonObject.SetActive(true);

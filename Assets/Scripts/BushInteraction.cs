@@ -1,7 +1,5 @@
 
 using UnityEngine;
-using TMPro;
-using System.Collections;
 using UnityEngine.InputSystem;
 
 public class BushInteraction : MonoBehaviour
@@ -18,20 +16,13 @@ public class BushInteraction : MonoBehaviour
     public bool hasHiddenButton = false;
     public GameObject hiddenButton;
 
-    [Header("Message")]
-    public TMP_Text bushMessage;
-    public float messageDuration = 2f;
-
     private bool lilyNearby = false;
     private bool isSearched = false;
     private bool bushFound = false;
 
-    private Coroutine messageCoroutine;
-
     private void Start()
     {
         bushRenderer.sprite = bushNormal;
-        bushMessage.gameObject.SetActive(false);
 
         // Hide the special button at the beginning
         if (hasHiddenButton && hiddenButton != null)
@@ -79,7 +70,11 @@ public class BushInteraction : MonoBehaviour
                 hiddenButton.SetActive(true);
             }
 
-            ShowMessage("Aha! I found it!");
+            // Show discovery dialogue
+            if (DialogueManager.Instance != null)
+            {
+                DialogueManager.Instance.ShowDialogue("Aha! I found it!");
+            }
 
             return;
         }
@@ -96,28 +91,11 @@ public class BushInteraction : MonoBehaviour
             bushRenderer.sprite = bushNormal;
         }
 
-        ShowMessage("Nothing here!");
-    }
-
-    private void ShowMessage(string message)
-    {
-        if (messageCoroutine != null)
+        // Show dialogue
+        if (DialogueManager.Instance != null)
         {
-            StopCoroutine(messageCoroutine);
+            DialogueManager.Instance.ShowDialogue("Nothing here!");
         }
-
-        messageCoroutine = StartCoroutine(DisplayMessage(message));
-    }
-
-    private IEnumerator DisplayMessage(string message)
-    {
-        bushMessage.text = message;
-        bushMessage.gameObject.SetActive(true);
-
-        yield return new WaitForSeconds(messageDuration);
-
-        bushMessage.gameObject.SetActive(false);
-        messageCoroutine = null;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -133,13 +111,6 @@ public class BushInteraction : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             lilyNearby = false;
-            bushMessage.gameObject.SetActive(false);
-
-            if (messageCoroutine != null)
-            {
-                StopCoroutine(messageCoroutine);
-                messageCoroutine = null;
-            }
         }
     }
 }

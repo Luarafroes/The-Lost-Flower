@@ -1,27 +1,51 @@
+
 using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
+    [Header("Camera Follow")]
     [SerializeField] private Transform target;
     [SerializeField] private float smoothSpeed = 5f;
 
-    private Vector3 offset;
+    [Header("Maze")]
+    [SerializeField] private SpriteRenderer mazeWalls;
 
-    void Start()
+    private Camera cam;
+
+    private void Start()
     {
-        offset = new Vector3(0f, 0f, -10f);
+        cam = GetComponent<Camera>();
     }
 
-    void LateUpdate()
+    private void LateUpdate()
     {
-        if (target == null)
+        if (target == null || mazeWalls == null || cam == null)
             return;
 
-        Vector3 targetPosition = target.position + offset;
+        Bounds bounds = mazeWalls.bounds;
+
+        float cameraHeight = cam.orthographicSize;
+        float cameraWidth = cameraHeight * cam.aspect;
+
+        float minX = bounds.min.x + cameraWidth;
+        float maxX = bounds.max.x - cameraWidth;
+
+        float minY = bounds.min.y + cameraHeight;
+        float maxY = bounds.max.y - cameraHeight;
+
+        float x = minX > maxX
+            ? bounds.center.x
+            : Mathf.Clamp(target.position.x, minX, maxX);
+
+        float y = minY > maxY
+            ? bounds.center.y
+            : Mathf.Clamp(target.position.y, minY, maxY);
+
+        Vector3 destination = new Vector3(x, y, -10f);
 
         transform.position = Vector3.Lerp(
             transform.position,
-            targetPosition,
+            destination,
             smoothSpeed * Time.deltaTime
         );
     }

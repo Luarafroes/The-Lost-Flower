@@ -2,7 +2,6 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using TMPro;
 
 public class ChestInteraction : MonoBehaviour
 {
@@ -14,9 +13,6 @@ public class ChestInteraction : MonoBehaviour
     [Header("Key")]
     [SerializeField] private GameObject key;
     [SerializeField] private Sprite keySprite;
-
-    [Header("Message")]
-    [SerializeField] private TMP_Text messageText;
 
     private bool playerNearby = false;
     private bool isOpen = false;
@@ -36,11 +32,6 @@ public class ChestInteraction : MonoBehaviour
             }
 
             key.SetActive(false);
-        }
-
-        if (messageText != null)
-        {
-            messageText.gameObject.SetActive(false);
         }
     }
 
@@ -73,15 +64,12 @@ public class ChestInteraction : MonoBehaviour
             chestAnimator.SetBool(openParameter, true);
         }
 
-        if (messageText != null)
-        {
-            messageText.text = "Opening chest...";
-        }
+        ShowMessage("Opening chest...");
 
         // Wait until the opening animation finishes.
         yield return new WaitForSeconds(openAnimationDuration);
 
-        // Show the key and keep it visible.
+        // Show the key.
         if (key != null)
         {
             key.SetActive(true);
@@ -90,10 +78,7 @@ public class ChestInteraction : MonoBehaviour
         isOpen = true;
         isOpening = false;
 
-        if (messageText != null)
-        {
-            messageText.text = "Press E to collect the key";
-        }
+        ShowMessage("Press E to collect the key");
     }
 
     private void CollectKey()
@@ -107,7 +92,7 @@ public class ChestInteraction : MonoBehaviour
         // Add the key to Lily's inventory.
         InventoryManager.Instance.CollectKey();
 
-        // Hide the key only after collecting it.
+        // Hide the key after collecting it.
         if (key != null)
         {
             key.SetActive(false);
@@ -115,9 +100,14 @@ public class ChestInteraction : MonoBehaviour
 
         keyCollected = true;
 
-        if (messageText != null)
+        ShowMessage("You found a key!");
+    }
+
+    private void ShowMessage(string message)
+    {
+        if (DialogueManager.Instance != null)
         {
-            messageText.text = "You found a key!";
+            DialogueManager.Instance.ShowDialogue(message);
         }
     }
 
@@ -128,14 +118,12 @@ public class ChestInteraction : MonoBehaviour
 
         playerNearby = true;
 
-        if (messageText != null)
+        if (!keyCollected)
         {
-            messageText.gameObject.SetActive(true);
-
             if (!isOpen)
-                messageText.text = "Press E to open chest";
-            else if (!keyCollected)
-                messageText.text = "Press E to collect the key";
+                ShowMessage("Press E to open chest");
+            else
+                ShowMessage("Press E to collect the key");
         }
     }
 
@@ -146,9 +134,10 @@ public class ChestInteraction : MonoBehaviour
 
         playerNearby = false;
 
-        if (messageText != null)
+        // Hide the shared dialogue when leaving the chest.
+        if (DialogueManager.Instance != null)
         {
-            messageText.gameObject.SetActive(false);
+            DialogueManager.Instance.HideDialogue();
         }
     }
 }

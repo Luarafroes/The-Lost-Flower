@@ -1,24 +1,13 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections;
 
 public class DoorInteraction : MonoBehaviour
 {
-    [Header("Door Message")]
-    [SerializeField] private GameObject lockedMessage;
-    [SerializeField] private float messageDuration = 2f;
-
     private bool playerNearby = false;
     private bool doorOpened = false;
-    private Coroutine messageCoroutine;
 
-    void Start()
-    {
-        lockedMessage.SetActive(false);
-    }
-
-    void Update()
+    private void Update()
     {
         if (playerNearby && !doorOpened && Keyboard.current != null)
         {
@@ -44,22 +33,10 @@ public class DoorInteraction : MonoBehaviour
 
     private void ShowLockedMessage()
     {
-        if (messageCoroutine != null)
+        if (DialogueManager.Instance != null)
         {
-            StopCoroutine(messageCoroutine);
+            DialogueManager.Instance.ShowDialogue("The door is locked I need to find the key!");
         }
-
-        messageCoroutine = StartCoroutine(HideMessageAfterDelay());
-    }
-
-    private IEnumerator HideMessageAfterDelay()
-    {
-        lockedMessage.SetActive(true);
-
-        yield return new WaitForSeconds(messageDuration);
-
-        lockedMessage.SetActive(false);
-        messageCoroutine = null;
     }
 
     private void OpenDoor()
@@ -70,7 +47,11 @@ public class DoorInteraction : MonoBehaviour
 
         Debug.Log("Door opened!");
 
-        lockedMessage.SetActive(false);
+        // Hide the shared dialogue box.
+        if (DialogueManager.Instance != null)
+        {
+            DialogueManager.Instance.HideDialogue();
+        }
 
         // Disable the door's collider and sprite.
         SpriteRenderer sprite = GetComponent<SpriteRenderer>();
@@ -86,22 +67,24 @@ public class DoorInteraction : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    
-private void OnTriggerEnter2D(Collider2D other)
-{
-    if (other.CompareTag("Player"))
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        playerNearby = true;
+        if (other.CompareTag("Player"))
+        {
+            playerNearby = true;
+        }
     }
-}
 
-private void OnTriggerExit2D(Collider2D other)
-{
-    if (other.CompareTag("Player"))
+    private void OnTriggerExit2D(Collider2D other)
     {
-        playerNearby = false;
-        lockedMessage.SetActive(false);
-    }
-}
+        if (other.CompareTag("Player"))
+        {
+            playerNearby = false;
 
+            if (DialogueManager.Instance != null)
+            {
+                DialogueManager.Instance.HideDialogue();
+            }
+        }
+    }
 }

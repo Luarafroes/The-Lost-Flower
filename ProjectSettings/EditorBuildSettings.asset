@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/FutureLevels.unity
     guid: 7f3e5023ddde6514b84d0c3c10da7fdd
+  - enabled: 1
+    path: Assets/Victory.unity
+    guid: 4a4749a4af36ac54da67e9fea173a375
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

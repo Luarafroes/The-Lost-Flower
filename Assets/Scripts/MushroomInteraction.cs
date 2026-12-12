@@ -11,7 +11,8 @@ public class MushroomInteraction : MonoBehaviour
     [Header("Audio")]
     [SerializeField] private AudioSource interactionAudio;
     [SerializeField] private AudioClip dialogueSound;
-    [SerializeField] private AudioClip questCompleteSound;
+    [SerializeField] private AudioClip flowerAppearSound;
+    [SerializeField] private AudioClip thankYouSound;
 
     [Header("Disappearance")]
     [SerializeField] private float disappearDuration = 3f;
@@ -104,7 +105,10 @@ public class MushroomInteraction : MonoBehaviour
 
             hasTalkedBefore = true;
 
-            // Reveal the flower after the conversation.
+            // Play sound when the flower appears.
+            PlaySound(flowerAppearSound);
+
+            // Reveal the flower.
             if (lostFlower != null)
             {
                 lostFlower.SetActive(true);
@@ -126,6 +130,7 @@ public class MushroomInteraction : MonoBehaviour
             );
         }
 
+        // Play every time a new conversation line appears.
         PlaySound(dialogueSound);
     }
 
@@ -159,7 +164,8 @@ public class MushroomInteraction : MonoBehaviour
             playerMovement.CanMove = false;
         }
 
-        PlaySound(questCompleteSound);
+        // Play sound when the mushroom thanks Lily.
+        PlaySound(thankYouSound);
 
         if (DialogueManager.Instance != null)
         {

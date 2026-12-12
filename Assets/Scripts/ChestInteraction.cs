@@ -16,6 +16,7 @@ public class ChestInteraction : MonoBehaviour
 
     [Header("Audio")]
     [SerializeField] private AudioSource chestAudio;
+    [SerializeField] private AudioClip keyCollectSound;
 
     private bool playerNearby = false;
     private bool isOpen = false;
@@ -57,7 +58,7 @@ public class ChestInteraction : MonoBehaviour
             chestAnimator.SetBool(openParameter, true);
         }
 
-        // Wait until the chest finishes opening.
+        // Wait until the key is ready to appear.
         yield return new WaitForSeconds(keyRevealDelay);
 
         if (key != null)
@@ -75,12 +76,26 @@ public class ChestInteraction : MonoBehaviour
             return;
         }
 
+        // Play the key collection sound.
+        if (chestAudio != null && keyCollectSound != null)
+        {
+            chestAudio.PlayOneShot(keyCollectSound);
+        }
+        else
+        {
+            Debug.LogWarning("Key collection sound or AudioSource is missing!");
+        }
+
+        // Add the key to Lily's inventory.
         InventoryManager.Instance.CollectKey();
 
+        // Hide the key.
         if (key != null)
             key.SetActive(false);
 
         keyCollected = true;
+
+        Debug.Log("Lily collected the key!");
     }
 
     private void OnTriggerEnter2D(Collider2D other)

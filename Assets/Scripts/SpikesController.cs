@@ -14,7 +14,7 @@ public class SpikesController : MonoBehaviour
 
     private bool lilyNearby = false;
     private bool spikesDeactivated = false;
-    private bool showMessage = false;
+    private bool firstMessageShown = false;
 
     private void Start()
     {
@@ -35,21 +35,30 @@ public class SpikesController : MonoBehaviour
             if (Keyboard.current != null &&
                 Keyboard.current.eKey.wasPressedThisFrame)
             {
-                if (!showMessage)
+                if (!firstMessageShown)
                 {
-                    showMessage = true;
+                    // First interaction: show the full message.
+                    ShowMessage(
+                        "Oh no! There must be a button nearby to deactivate them. Maybe it's hidden in one of the bushes. I should search around!"
+                    );
+
+                    firstMessageShown = true;
 
                     // Unlock all bushes.
                     BushInteraction.spikesDiscovered = true;
 
-                    // Reveal the button.
+                    // Reveal the button if it is assigned.
                     if (buttonObject != null)
                     {
                         buttonObject.SetActive(true);
                     }
-
-                    // Show the warning using the shared dialogue box.
-                    ShowMessage("Oh no! These spikes are blocking the way. There must be a button nearby to deactivate them. Maybe it's hidden in one of the bushes. I should search around!");
+                }
+                else
+                {
+                    // Following interactions: show a shorter message.
+                    ShowMessage(
+                        "The spikes are still active! I need to find the button."
+                    );
                 }
             }
         }
@@ -91,7 +100,6 @@ public class SpikesController : MonoBehaviour
             return;
 
         spikesDeactivated = true;
-        showMessage = false;
 
         // Hide the shared dialogue.
         if (DialogueManager.Instance != null)

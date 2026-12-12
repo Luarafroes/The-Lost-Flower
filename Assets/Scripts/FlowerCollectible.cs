@@ -4,6 +4,9 @@ using UnityEngine.InputSystem;
 
 public class FlowerCollectible : MonoBehaviour
 {
+    [Header("Audio")]
+    [SerializeField] private AudioSource collectAudio;
+
     private bool playerNearby = false;
     private bool collected = false;
 
@@ -33,10 +36,24 @@ public class FlowerCollectible : MonoBehaviour
         {
             collected = true;
 
+            // Play flower collection sound.
+            if (collectAudio != null && collectAudio.clip != null)
+            {
+                collectAudio.PlayOneShot(collectAudio.clip);
+            }
+            else
+            {
+                Debug.LogWarning("Flower collection AudioSource or AudioClip is missing!");
+            }
+
             InventoryManager.Instance.CollectLostFlower();
 
-            spriteRenderer.enabled = false;
-            flowerCollider.enabled = false;
+            // Hide the flower after collecting it.
+            if (spriteRenderer != null)
+                spriteRenderer.enabled = false;
+
+            if (flowerCollider != null)
+                flowerCollider.enabled = false;
 
             Debug.Log("You collected the Lost Flower!");
         }

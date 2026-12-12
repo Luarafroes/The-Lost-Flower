@@ -6,6 +6,9 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 3f;
 
+    [Header("Walking Audio")]
+    [SerializeField] private AudioSource walkingAudio;
+
     // The mushroom can disable movement during dialogue.
     public bool CanMove { get; set; } = true;
 
@@ -28,6 +31,7 @@ public class PlayerMovement : MonoBehaviour
         {
             input = Vector2.zero;
             animator.SetBool("IsMoving", false);
+            StopWalkingAudio();
             return;
         }
 
@@ -37,6 +41,7 @@ public class PlayerMovement : MonoBehaviour
         {
             input = Vector2.zero;
             animator.SetBool("IsMoving", false);
+            StopWalkingAudio();
             return;
         }
 
@@ -74,11 +79,16 @@ public class PlayerMovement : MonoBehaviour
                 direction = 2;
             else if (input.x < 0)
                 direction = 3;
+
+            PlayWalkingAudio();
+        }
+        else
+        {
+            StopWalkingAudio();
         }
 
         animator.SetBool("IsMoving", isMoving);
         animator.SetInteger("Direction", direction);
-        Debug.Log("Input: " + input + " | Direction: " + direction);
     }
 
     void FixedUpdate()
@@ -87,5 +97,17 @@ public class PlayerMovement : MonoBehaviour
             rb.position +
             input * moveSpeed * Time.fixedDeltaTime
         );
+    }
+
+    private void PlayWalkingAudio()
+    {
+        if (walkingAudio != null && !walkingAudio.isPlaying)
+            walkingAudio.Play();
+    }
+
+    private void StopWalkingAudio()
+    {
+        if (walkingAudio != null && walkingAudio.isPlaying)
+            walkingAudio.Stop();
     }
 }

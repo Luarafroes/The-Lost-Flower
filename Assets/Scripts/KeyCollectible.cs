@@ -4,6 +4,9 @@ using UnityEngine.InputSystem;
 
 public class KeyCollectible : MonoBehaviour
 {
+    [Header("Audio")]
+    [SerializeField] private AudioSource collectAudio;
+
     private bool playerNearby = false;
     private bool collected = false;
 
@@ -32,6 +35,16 @@ public class KeyCollectible : MonoBehaviour
         if (InventoryManager.Instance != null)
         {
             collected = true;
+
+            // Play key collection sound.
+            if (collectAudio != null && collectAudio.clip != null)
+            {
+                collectAudio.PlayOneShot(collectAudio.clip);
+            }
+            else
+            {
+                Debug.LogWarning("Key collection AudioSource or AudioClip is missing!");
+            }
 
             InventoryManager.Instance.CollectKey();
 

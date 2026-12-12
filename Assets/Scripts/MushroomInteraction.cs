@@ -1,118 +1,170 @@
 
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System.Collections;
 
 public class MushroomInteraction : MonoBehaviour
 {
-    [Header("Dialogue Balloons")]
-    [SerializeField] private GameObject dialogueBalloon1;
-    [SerializeField] private GameObject dialogueBalloon2;
-    [SerializeField] private GameObject dialogueBalloon3;
-
-    [Header("Quest Object")]
+    [Header("Flower")]
     [SerializeField] private GameObject lostFlower;
 
-    [Header("Disappear Animation")]
-    [SerializeField] private float disappearDuration = 2f;
-    [SerializeField] private float riseDistance = 1f;
+    [Header("Audio")]
+    [SerializeField] private AudioSource interactionAudio;
+    [SerializeField] private AudioClip dialogueSound;
+    [SerializeField] private AudioClip questCompleteSound;
 
-    private bool playerNearby = false;
+    [Header("Disappearance")]
+    [SerializeField] private float disappearDuration = 3f;
+    [SerializeField] private float riseDistance = 1.5f;
+
+    private bool lilyNearby = false;
     private bool dialogueActive = false;
     private bool hasTalkedBefore = false;
+    private bool questCompleted = false;
 
     private int dialogueIndex = 0;
 
     private PlayerMovement playerMovement;
+    private SpriteRenderer[] mushroomSprites;
 
-    void Start()
+    private string[] conversation =
     {
-        dialogueBalloon1.SetActive(false);
-        dialogueBalloon2.SetActive(false);
-        dialogueBalloon3.SetActive(false);
+        "Mushroom: Stop! You can't pass!",
+        "Lily: Why not?",
 
-        // Hide the flower when the game starts.
-        lostFlower.SetActive(false);
+        "Mushroom: I've lost my favourite flower and I need your help. Can you help me find it?",
+        "Lily: Sure!",
+
+        "Mushroom: Find my flower and I'll let you through. Promise!",
+        "Lily: OK!"
+    };
+
+    private string thankYouDialogue =
+        "Mushroom: You found my flower! Thank you so much, Lily!";
+
+    private void Start()
+    {
+        mushroomSprites = GetComponentsInChildren<SpriteRenderer>();
+
+        if (lostFlower != null)
+        {
+            lostFlower.SetActive(false);
+        }
     }
 
-    void Update()
+    private void Update()
     {
-        if (playerNearby && Keyboard.current != null &&
-            Keyboard.current.eKey.wasPressedThisFrame)
+        if (!lilyNearby || Keyboard.current == null)
+            return;
+
+        if (!Keyboard.current.eKey.wasPressedThisFrame)
+            return;
+
+        if (questCompleted)
+            return;
+
+        if (InventoryManager.Instance != null &&
+            InventoryManager.Instance.HasLostFlower)
         {
-            if (dialogueActive)
-            {
-                NextDialogue();
-            }
-            else if (InventoryManager.Instance != null &&
-                     InventoryManager.Instance.HasLostFlower)
-            {
-                GiveFlowerToMushroom();
-            }
-            else
-            {
-                StartDialogue();
-            }
+            GiveFlowerToMushroom();
+            return;
+        }
+
+        if (!dialogueActive)
+        {
+            StartDialogue();
+        }
+        else
+        {
+            NextDialogue();
         }
     }
 
     private void StartDialogue()
     {
         dialogueActive = true;
-        playerMovement.CanMove = false;
+        dialogueIndex = 0;
 
-        dialogueIndex = hasTalkedBefore ? 2 : 0;
+        if (playerMovement != null)
+        {
+            playerMovement.CanMove = false;
+        }
 
-        ShowCurrentBalloon();
+        ShowCurrentDialogue();
     }
 
     private void NextDialogue()
     {
-        if (!hasTalkedBefore)
-        {
-            dialogueIndex++;
+        dialogueIndex++;
 
-            if (dialogueIndex >= 3)
-            {
-                hasTalkedBefore = true;
-
-                // Reveal the Lost Flower after the first conversation.
-                lostFlower.SetActive(true);
-
-                Debug.Log("The Lost Flower has appeared!");
-
-                EndDialogue();
-                return;
-            }
-
-            ShowCurrentBalloon();
-        }
-        else
+        // Finish the conversation after all six messages.
+        if (dialogueIndex >= conversation.Length)
         {
             EndDialogue();
+
+            hasTalkedBefore = true;
+
+            // Reveal the flower after the conversation.
+            if (lostFlower != null)
+            {
+                lostFlower.SetActive(true);
+            }
+
+            Debug.Log("The Lost Flower has appeared!");
+            return;
         }
+
+        ShowCurrentDialogue();
     }
 
-    private void ShowCurrentBalloon()
+    private void ShowCurrentDialogue()
     {
-        dialogueBalloon1.SetActive(dialogueIndex == 0);
-        dialogueBalloon2.SetActive(dialogueIndex == 1);
-        dialogueBalloon3.SetActive(dialogueIndex == 2);
+        if (DialogueManager.Instance != null)
+        {
+            DialogueManager.Instance.ShowDialogue(
+                conversation[dialogueIndex]
+            );
+        }
+
+        PlaySound(dialogueSound);
+    }
+
+    private void EndDialogue()
+    {
+        dialogueActive = false;
+        dialogueIndex = 0;
+
+        if (DialogueManager.Instance != null)
+        {
+            DialogueManager.Instance.HideDialogue();
+        }
+
+        if (playerMovement != null)
+        {
+            playerMovement.CanMove = true;
+        }
     }
 
     private void GiveFlowerToMushroom()
     {
+        if (InventoryManager.Instance == null)
+            return;
+
+        questCompleted = true;
+
         InventoryManager.Instance.GiveLostFlower();
 
-        Debug.Log("Quest completed! The mushroom received the Lost Flower.");
+        if (playerMovement != null)
+        {
+            playerMovement.CanMove = false;
+        }
 
-        playerMovement.CanMove = false;
+        PlaySound(questCompleteSound);
 
-        dialogueBalloon1.SetActive(false);
-        dialogueBalloon2.SetActive(false);
-        dialogueBalloon3.SetActive(false);
-
-        dialogueActive = false;
+        if (DialogueManager.Instance != null)
+        {
+            DialogueManager.Instance.ShowDialogue(thankYouDialogue);
+        }
 
         StartCoroutine(DisappearAnimation());
     }
@@ -120,11 +172,7 @@ public class MushroomInteraction : MonoBehaviour
     private IEnumerator DisappearAnimation()
     {
         float elapsed = 0f;
-
         Vector3 startPosition = transform.position;
-
-        SpriteRenderer[] sprites =
-            GetComponentsInChildren<SpriteRenderer>();
 
         Collider2D[] colliders =
             GetComponentsInChildren<Collider2D>();
@@ -138,12 +186,14 @@ public class MushroomInteraction : MonoBehaviour
         {
             elapsed += Time.deltaTime;
 
-            float progress = Mathf.Clamp01(elapsed / disappearDuration);
+            float progress = Mathf.Clamp01(
+                elapsed / disappearDuration
+            );
 
             transform.position = startPosition +
                 Vector3.up * riseDistance * progress;
 
-            foreach (SpriteRenderer sprite in sprites)
+            foreach (SpriteRenderer sprite in mushroomSprites)
             {
                 Color color = sprite.color;
                 color.a = 1f - progress;
@@ -153,43 +203,46 @@ public class MushroomInteraction : MonoBehaviour
             yield return null;
         }
 
-        gameObject.SetActive(false);
+        if (DialogueManager.Instance != null)
+        {
+            DialogueManager.Instance.HideDialogue();
+        }
 
-        playerMovement.CanMove = true;
+        if (playerMovement != null)
+        {
+            playerMovement.CanMove = true;
+        }
+
+        gameObject.SetActive(false);
     }
 
-    private void EndDialogue()
+    private void PlaySound(AudioClip clip)
     {
-        dialogueActive = false;
-
-        dialogueBalloon1.SetActive(false);
-        dialogueBalloon2.SetActive(false);
-        dialogueBalloon3.SetActive(false);
-
-        playerMovement.CanMove = true;
+        if (interactionAudio != null && clip != null)
+        {
+            interactionAudio.PlayOneShot(clip);
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
         {
-            playerNearby = true;
+            lilyNearby = true;
             playerMovement = other.GetComponent<PlayerMovement>();
         }
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
+        if (!other.CompareTag("Player"))
+            return;
+
+        lilyNearby = false;
+
+        if (!questCompleted && dialogueActive)
         {
-            playerNearby = false;
-
-            if (dialogueActive)
-            {
-                EndDialogue();
-            }
-
-            playerMovement = null;
+            EndDialogue();
         }
     }
 }

@@ -1,10 +1,11 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public class BushInteraction : MonoBehaviour
 {
-    // Shared unlock condition for all bushes
+    // Shared unlock condition for all bushes.
     public static bool spikesDiscovered = false;
 
     [Header("Bush Sprites")]
@@ -22,18 +23,17 @@ public class BushInteraction : MonoBehaviour
 
     private void Start()
     {
-        bushRenderer.sprite = bushNormal;
+        if (bushRenderer != null)
+            bushRenderer.sprite = bushNormal;
 
-        // Hide the special button at the beginning
+        // Hide the special button at the beginning.
         if (hasHiddenButton && hiddenButton != null)
-        {
             hiddenButton.SetActive(false);
-        }
     }
 
     private void Update()
     {
-        // Do nothing until Lily discovers the spikes
+        // Wait until Lily discovers the spikes.
         if (!spikesDiscovered)
             return;
 
@@ -48,53 +48,74 @@ public class BushInteraction : MonoBehaviour
 
     private void SearchBush()
     {
-        // SPECIAL BUSH
+        // SPECIAL BUSH.
         if (hasHiddenButton)
         {
             bushFound = true;
-
-            // Make the bush disappear
-            bushRenderer.enabled = false;
-
-            // Disable its interaction collider
-            Collider2D bushCollider = GetComponent<Collider2D>();
-
-            if (bushCollider != null)
-            {
-                bushCollider.enabled = false;
-            }
-
-            // Reveal the hidden button
-            if (hiddenButton != null)
-            {
-                hiddenButton.SetActive(true);
-            }
-
-            // Show discovery dialogue
-            if (DialogueManager.Instance != null)
-            {
-                DialogueManager.Instance.ShowDialogue("Aha! I found it!");
-            }
-
+            StartCoroutine(RevealButton());
             return;
         }
 
-        // NORMAL BUSH
+        // NORMAL BUSH.
         isSearched = !isSearched;
 
-        if (isSearched)
+        if (bushRenderer != null)
         {
-            bushRenderer.sprite = bushSearched;
-        }
-        else
-        {
-            bushRenderer.sprite = bushNormal;
+            bushRenderer.sprite = isSearched
+                ? bushSearched
+                : bushNormal;
         }
 
-        // Show dialogue
         if (DialogueManager.Instance != null)
         {
             DialogueManager.Instance.ShowDialogue("Nothing here!");
+        }
+    }
+
+    private IEnumerator RevealButton()
+    {
+        // Make the bush disappear.
+        if (bushRenderer != null)
+            bushRenderer.enabled = false;
+
+        // Disable the interaction Circle Collider on this child.
+        CircleCollider2D circleCollider =
+            GetComponent<CircleCollider2D>();
+
+        if (circleCollider != null)
+            circleCollider.enabled = false;
+
+        // Disable the physical Box Collider on the parent.
+        BoxCollider2D boxCollider =
+            GetComponentInParent<BoxCollider2D>();
+
+        if (boxCollider != null)
+            boxCollider.enabled = false;
+
+        // Show the discovery message.
+        if (DialogueManager.Instance != null)
+        {
+            DialogueManager.Instance.ShowDialogue("Aha! I found it!");
+
+            // Wait until the message duration finishes.
+            yield return new WaitForSeconds(
+                DialogueManager.Instance.messageDuration
+            );
+        }
+        else
+        {
+            Debug.LogWarning("DialogueManager not found!");
+            yield return new WaitForSeconds(3f);
+        }
+
+        // Reveal the button without activating it.
+        if (hiddenButton != null)
+        {
+            hiddenButton.SetActive(true);
+        }
+        else
+        {
+            Debug.LogWarning("Hidden Button is not assigned!");
         }
     }
 
@@ -111,6 +132,12 @@ public class BushInteraction : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             lilyNearby = false;
+
+            // Hide the message when Lily walks away.
+            if (DialogueManager.Instance != null)
+            {
+                DialogueManager.Instance.HideDialogue();
+            }
         }
     }
 }

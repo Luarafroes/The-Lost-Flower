@@ -150,10 +150,10 @@ TextureImporter:
       name: character_spritesheet_4x_0
       rect:
         serializedVersion: 2
-        x: 12
-        y: 248
-        width: 56
-        height: 64
+        x: 0
+        y: 240
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -172,10 +172,10 @@ TextureImporter:
       name: character_spritesheet_4x_1
       rect:
         serializedVersion: 2
-        x: 92
-        y: 248
-        width: 56
-        height: 64
+        x: 80
+        y: 240
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -194,10 +194,10 @@ TextureImporter:
       name: character_spritesheet_4x_2
       rect:
         serializedVersion: 2
-        x: 172
-        y: 248
-        width: 56
-        height: 64
+        x: 160
+        y: 240
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -216,10 +216,10 @@ TextureImporter:
       name: character_spritesheet_4x_3
       rect:
         serializedVersion: 2
-        x: 252
-        y: 248
-        width: 56
-        height: 64
+        x: 240
+        y: 240
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -238,10 +238,10 @@ TextureImporter:
       name: character_spritesheet_4x_4
       rect:
         serializedVersion: 2
-        x: 12
-        y: 168
-        width: 56
-        height: 64
+        x: 0
+        y: 160
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -260,10 +260,10 @@ TextureImporter:
       name: character_spritesheet_4x_5
       rect:
         serializedVersion: 2
-        x: 92
-        y: 168
-        width: 56
-        height: 64
+        x: 80
+        y: 160
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -282,10 +282,10 @@ TextureImporter:
       name: character_spritesheet_4x_6
       rect:
         serializedVersion: 2
-        x: 172
-        y: 168
-        width: 56
-        height: 64
+        x: 160
+        y: 160
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -304,10 +304,10 @@ TextureImporter:
       name: character_spritesheet_4x_7
       rect:
         serializedVersion: 2
-        x: 252
-        y: 168
-        width: 56
-        height: 64
+        x: 240
+        y: 160
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -326,10 +326,10 @@ TextureImporter:
       name: character_spritesheet_4x_8
       rect:
         serializedVersion: 2
-        x: 12
-        y: 88
-        width: 52
-        height: 64
+        x: 0
+        y: 80
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -348,10 +348,10 @@ TextureImporter:
       name: character_spritesheet_4x_9
       rect:
         serializedVersion: 2
-        x: 92
-        y: 88
-        width: 52
-        height: 64
+        x: 80
+        y: 80
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -370,10 +370,10 @@ TextureImporter:
       name: character_spritesheet_4x_10
       rect:
         serializedVersion: 2
-        x: 172
-        y: 88
-        width: 52
-        height: 64
+        x: 160
+        y: 80
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -392,10 +392,10 @@ TextureImporter:
       name: character_spritesheet_4x_11
       rect:
         serializedVersion: 2
-        x: 252
-        y: 88
-        width: 52
-        height: 64
+        x: 240
+        y: 80
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -414,10 +414,10 @@ TextureImporter:
       name: character_spritesheet_4x_12
       rect:
         serializedVersion: 2
-        x: 16
-        y: 8
-        width: 52
-        height: 64
+        x: 0
+        y: 0
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -436,10 +436,10 @@ TextureImporter:
       name: character_spritesheet_4x_13
       rect:
         serializedVersion: 2
-        x: 96
-        y: 8
-        width: 52
-        height: 64
+        x: 80
+        y: 0
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -458,10 +458,10 @@ TextureImporter:
       name: character_spritesheet_4x_14
       rect:
         serializedVersion: 2
-        x: 176
-        y: 8
-        width: 52
-        height: 64
+        x: 160
+        y: 0
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -480,10 +480,10 @@ TextureImporter:
       name: character_spritesheet_4x_15
       rect:
         serializedVersion: 2
-        x: 256
-        y: 8
-        width: 52
-        height: 64
+        x: 240
+        y: 0
+        width: 80
+        height: 80
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -512,7 +512,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":1.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":80.0,"y":80.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       character_spritesheet_4x_0: -1235082628875145493
       character_spritesheet_4x_1: -5270668360894272355

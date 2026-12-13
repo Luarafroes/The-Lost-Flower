@@ -4,21 +4,30 @@ using UnityEngine.InputSystem;
 
 public class CatInteraction : MonoBehaviour
 {
-    [Header("Cat Animator")]
+    [Header("Cat Type")]
+    [SerializeField] private bool isCat2 = false;
+
+    [Header("Animator")]
     [SerializeField] private Animator catAnimator;
+
+    [Header("Cat 1 Animation")]
     [SerializeField] private string wakeUpTrigger = "WakeUp";
 
-    [Header("Interaction")]
+    [Header("Cat 2 Animation")]
+    [SerializeField] private string interactTrigger = "Interact";
+    [SerializeField] private string walkingState = "Walking";
+
+    [Header("Message")]
     [TextArea(2, 4)]
     [SerializeField] private string catMessage =
-        "Cat: Meow! Oh, hello Lily! Are you here to give me some cuddles?";
+        "Meow!";
 
     [Header("Audio")]
     [SerializeField] private AudioSource catAudio;
-    [SerializeField] private AudioClip interactionSound;
+    [SerializeField] private AudioClip catSound;
 
     private bool lilyNearby = false;
-    private bool catHasWokenUp = false;
+    private bool cat1WokenUp = false;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -27,12 +36,15 @@ public class CatInteraction : MonoBehaviour
 
         lilyNearby = true;
 
-        // Wake the cat only once.
-        if (!catHasWokenUp && catAnimator != null)
+        // CAT 1: Wake up when Lily approaches.
+        if (!isCat2 && !cat1WokenUp && catAnimator != null)
         {
             catAnimator.SetTrigger(wakeUpTrigger);
-            catHasWokenUp = true;
+            cat1WokenUp = true;
         }
+
+        // CAT 2: Do nothing to the animation.
+        // Cat 2 keeps walking until Lily presses E.
     }
 
     private void Update()
@@ -42,22 +54,32 @@ public class CatInteraction : MonoBehaviour
 
         if (Keyboard.current.eKey.wasPressedThisFrame)
         {
-            ShowCatMessage();
+            InteractWithCat();
         }
     }
 
-    private void ShowCatMessage()
+    private void InteractWithCat()
     {
-        // Display the message without stopping Lily.
+        // CAT 2: Play interaction animation only when E is pressed.
+        if (isCat2 && catAnimator != null)
+        {
+            catAnimator.ResetTrigger(interactTrigger);
+            catAnimator.SetTrigger(interactTrigger);
+        }
+
+        // CAT 1: Its wake-up animation is triggered on approach.
+        // No additional animation change is needed when E is pressed.
+
+        // Show the correct cat message.
         if (DialogueManager.Instance != null)
         {
             DialogueManager.Instance.ShowDialogue(catMessage);
         }
 
-        // Play the sound every time E is pressed.
-        if (catAudio != null && interactionSound != null)
+        // Play the correct cat sound.
+        if (catAudio != null && catSound != null)
         {
-            catAudio.PlayOneShot(interactionSound);
+            catAudio.PlayOneShot(catSound);
         }
     }
 
@@ -68,7 +90,14 @@ public class CatInteraction : MonoBehaviour
 
         lilyNearby = false;
 
-        // Hide the message as soon as Lily walks away.
+        // CAT 2: Return to walking when Lily leaves.
+        if (isCat2 && catAnimator != null)
+        {
+            catAnimator.ResetTrigger(interactTrigger);
+            catAnimator.Play(walkingState, 0, 0f);
+        }
+
+        // Hide the message when Lily walks away.
         if (DialogueManager.Instance != null)
         {
             DialogueManager.Instance.HideDialogue();

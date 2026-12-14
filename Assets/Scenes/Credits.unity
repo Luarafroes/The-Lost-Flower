@@ -154,7 +154,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 898, y: 388}
+  m_AnchoredPosition: {x: 772, y: 383}
   m_SizeDelta: {x: 201.5239, y: 107.7438}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &43423890
@@ -202,8 +202,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1128924235}
-        m_TargetAssemblyTypeName: LevelsManager, Assembly-CSharp
-        m_MethodName: BackToMenu
+        m_TargetAssemblyTypeName: CreditsScroll, Assembly-CSharp
+        m_MethodName: BackToPreviousScreen
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -596,7 +596,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 769.61, y: -228.678}
+  m_AnchoredPosition: {x: 697, y: -236}
   m_SizeDelta: {x: 380.418, y: 345.4394}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!95 &625816749
@@ -815,9 +815,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1128924233}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 433c3595d6f18424aa1c7132f1891253, type: 3}
+  m_Script: {fileID: 11500000, guid: 60967304155efb54e95e5fd64aeac8bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelsManager
+  scrollRect: {fileID: 1409924124}
+  creditsText: {fileID: 1316716731}
+  scrollSpeed: 30
+  extraSpaceAtEnd: 100
 --- !u!1 &1316716729
 GameObject:
   m_ObjectHideFlags: 0
@@ -1098,8 +1102,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 862.8, y: 0}
-  m_SizeDelta: {x: 1434, y: 743.6}
+  m_AnchoredPosition: {x: 782.356, y: 13.693}
+  m_SizeDelta: {x: 1273.112, y: 770.985}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1409924124
 MonoBehaviour:
@@ -1344,7 +1348,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 480609546}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.99999994
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:

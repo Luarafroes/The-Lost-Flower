@@ -57,7 +57,7 @@ public class SpikesController : MonoBehaviour
                 {
                     // Following interactions: show a shorter message.
                     ShowMessage(
-                        "The spikes are still active! I need to find the button."
+                       "The spikes are still active! I should look for a button hidden in the bushes."
                     );
                 }
             }

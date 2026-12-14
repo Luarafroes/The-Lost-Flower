@@ -3564,7 +3564,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 0.25
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -124293,7 +124293,7 @@ MonoBehaviour:
   wakeUpTrigger: WakeUp
   interactTrigger: Interact
   walkingState: Walking
-  catMessage: 'Lily: Ownnn!'
+  catMessage: 'Cat: Meow!'
   catAudio: {fileID: 1140656702}
   catSound: {fileID: 8300000, guid: 9b95419ad63df364bb0c8a0f55466b3f, type: 3}
 --- !u!1 &1312232987

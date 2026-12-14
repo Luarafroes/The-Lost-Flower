@@ -39,7 +39,7 @@ public class SpikesController : MonoBehaviour
                 {
                     // First interaction: show the full message.
                     ShowMessage(
-                        "Oh no! There must be a button nearby to deactivate them. Maybe it's hidden in one of the bushes. I should search around!"
+                        "Oh no! There must be a button nearby to deactivate them.\n Maybe it's hidden in one of the bushes. I should search around!"
                     );
 
                     firstMessageShown = true;

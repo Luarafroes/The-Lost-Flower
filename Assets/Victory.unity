@@ -673,7 +673,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 23.785223, y: -313.95398}
+  m_AnchoredPosition: {x: 16, y: -289}
   m_SizeDelta: {x: 352.9978, y: 76.3843}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1388968912
@@ -783,7 +783,7 @@ GameObject:
   - component: {fileID: 1560173873}
   - component: {fileID: 1560173872}
   m_Layer: 5
-  m_Name: NextButton
+  m_Name: CreditsButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -805,8 +805,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 16, y: -35}
-  m_SizeDelta: {x: 565.8867, y: 121.09}
+  m_AnchoredPosition: {x: 16, y: -173.3905}
+  m_SizeDelta: {x: 489.5969, y: 109.8709}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1560173872
 MonoBehaviour:
@@ -854,7 +854,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 2104452066}
         m_TargetAssemblyTypeName: VictoryMenu, Assembly-CSharp
-        m_MethodName: NextLevel
+        m_MethodName: OpenCredits
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -884,7 +884,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -5750117593945402168, guid: 6cebd9ed1ad17754893ccd2b7b4e46dd, type: 3}
+  m_Sprite: {fileID: -1901398592812892374, guid: 85fc94c93907e1e4fa61462210bce4cd, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -937,8 +937,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 16.84167, y: -186.95398}
-  m_SizeDelta: {x: 470.3696, y: 106.5255}
+  m_AnchoredPosition: {x: 16, y: -35}
+  m_SizeDelta: {x: 565.8867, y: 121.09}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1711365813
 MonoBehaviour:
@@ -1138,7 +1138,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9ee468f002f85a479c0eda1f10a9e69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VictoryMenu
-  nextLevelScene: FutureLevels
+  creditsScene: Credits
   menuScene: Menu
 --- !u!4 &2104452067
 Transform:

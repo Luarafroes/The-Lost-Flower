@@ -4,17 +4,18 @@ using UnityEngine.SceneManagement;
 
 public class MenuManager : MonoBehaviour
 {
-    // Opens the Levels screen
+    // Opens the Level1 screen
     public void PlayGame()
     {
-        SceneManager.LoadScene("Levels");
+        SceneManager.LoadScene("Level1");
     }
 
     // Opens the Credits screen
     public void OpenCredits()
-    {
-        SceneManager.LoadScene("Credits");
-    }
+{
+    PlayerPrefs.SetString("PreviousScene", "Menu");
+    SceneManager.LoadScene("Credits");
+}
 
     // Closes the game
     public void QuitGame()

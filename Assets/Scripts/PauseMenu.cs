@@ -57,6 +57,15 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
+    // Restart the current game scene
+    public void RestartGame()
+    {
+        Time.timeScale = 1f;
+
+        string currentScene = SceneManager.GetActiveScene().name;
+        SceneManager.LoadScene(currentScene);
+    }
+
     public void GoToMainMenu()
     {
         Time.timeScale = 1f;

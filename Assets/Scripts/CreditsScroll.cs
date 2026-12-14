@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class CreditsScroll : MonoBehaviour
 {
@@ -38,15 +39,12 @@ public class CreditsScroll : MonoBehaviour
             yield break;
         }
 
-        // Wait for the layout to update.
         yield return null;
         Canvas.ForceUpdateCanvases();
         creditsText.ForceMeshUpdate();
 
-        // Calculate the complete text height.
         float textHeight = creditsText.preferredHeight;
 
-        // Set the Content height.
         content.SetSizeWithCurrentAnchors(
             RectTransform.Axis.Vertical,
             textHeight + extraSpaceAtEnd
@@ -54,15 +52,14 @@ public class CreditsScroll : MonoBehaviour
 
         Canvas.ForceUpdateCanvases();
 
-        // Make sure the credits start at the top.
         scrollRect.StopMovement();
+
         content.anchoredPosition = new Vector2(
             content.anchoredPosition.x, 0f
         );
 
         scrollRect.verticalNormalizedPosition = 1f;
 
-        // Wait one more frame before scrolling.
         yield return null;
 
         content.anchoredPosition = new Vector2(
@@ -93,5 +90,17 @@ public class CreditsScroll : MonoBehaviour
         {
             scrolling = false;
         }
+    }
+
+    // Back button
+    public void BackToPreviousScreen()
+    {
+        string previousScene = PlayerPrefs.GetString(
+            "PreviousScene", "Menu"
+        );
+
+        PlayerPrefs.DeleteKey("PreviousScene");
+
+        SceneManager.LoadScene(previousScene);
     }
 }

@@ -5,14 +5,15 @@ using UnityEngine.SceneManagement;
 public class VictoryMenu : MonoBehaviour
 {
     [Header("Scene Names")]
-    [SerializeField] private string nextLevelScene = "FutureLevels";
+    [SerializeField] private string creditsScene = "Credits";
     [SerializeField] private string menuScene = "Menu";
 
-    // Next Level button
-    public void NextLevel()
-    {
-        SceneManager.LoadScene(nextLevelScene);
-    }
+    // Credits button
+    public void OpenCredits()
+{
+    PlayerPrefs.SetString("PreviousScene", "Victory");
+    SceneManager.LoadScene("Credits");
+}
 
     // Menu button
     public void BackToMenu()
